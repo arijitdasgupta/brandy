@@ -93,17 +93,3 @@ styles the `.theme-toggle` button but ships no script.
 bun install
 bun run check     # compiles examples/sample.scss -> examples/sample.css and asserts output
 ```
-
-## Consumers
-
-- `twssg` (git submodule at `theme/brandy`) — travel blog SSG
-- `dazgupta.com` (git submodule at `src/styles/brandy`) — personal site
-- a Ghost theme (planned) — submodule at `assets/scss/brandy`, compiled to
-  `assets/css/style.css` with a plain `sass` npm script
-
-Update the theme in one place, then in each consumer:
-
-```bash
-git -C <submodule-path> pull
-git add <submodule-path>
-```
