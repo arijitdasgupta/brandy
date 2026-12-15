@@ -5,6 +5,10 @@ component classes. It ships `.scss` sources only — **no JavaScript, no
 pre-built CSS** — so it can be consumed by any static site or platform
 (Eleventy/njk, Ghost/Handlebars, plain HTML) that can compile Sass.
 
+> Note: I made this for my personal use (it powers my personal blogs). It's
+> public in case it's useful to others, but there's no support or stability
+> guarantee — expect changes shaped by my own sites.
+
 ## Layout
 
 ```
