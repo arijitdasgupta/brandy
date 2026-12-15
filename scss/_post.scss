@@ -41,13 +41,10 @@
     margin-bottom: $spacing-100;
   }
 
+  // Bold, but sized by the base heading ramp (RFD ratios); the
+  // .sec-num carries the level.
   :is(h1, h2, h3, h4, h5, h6) {
-    font-family: $font-serif;
-    font-size: $font-size-100;
     font-weight: 700;
-    letter-spacing: normal;
-    line-height: inherit;
-    text-wrap: pretty;
     margin: $spacing-200 0 $spacing-50;
   }
 
