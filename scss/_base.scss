@@ -210,8 +210,8 @@ h4, h5, h6 {
 @media screen and (min-width: 66em) {
   .sec-num {
     display: inline-block;
-    width: 4.5em; // fits six-level numbers like 1.1.1.1.1.1
-    margin-left: calc(-4.5em - 0.75em);
+    width: 3.75em; // 60px column; only h1-h3 are numbered, 1.1.1 is widest
+    margin-left: calc(-3.75em - 0.75em);
     margin-right: 0.75em;
     text-align: right;
   }
