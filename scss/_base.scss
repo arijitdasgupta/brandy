@@ -163,7 +163,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-  font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.1rem);
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.05;
@@ -171,7 +171,7 @@ h1 {
 }
 
 h2 {
-  font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2rem);
+  font-size: clamp(1.35rem, 1.1rem + 1.1vw, 1.7rem);
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.15;
@@ -179,9 +179,44 @@ h2 {
 }
 
 h3, h4, h5, h6 {
-  font-size: $font-size-150;
+  font-size: calc(#{$font-size-100} * 1.1);
   font-weight: 600;
   letter-spacing: -0.01em;
+}
+
+// Section numbers (.sec-num), injected into headings by the consumer's
+// build/JS. On narrow screens the number sits inline before the heading
+// text; on wide screens it hangs into the left margin, right-aligned so
+// the numbers line up in a column just outside the content edge. The
+// .sec-num-inline modifier is applied at runtime (e.g. by sidenote
+// overlap detection) to fall back to inline when the margin is occupied.
+.sec-num {
+  font-family: $font-mono;
+  font-weight: 400;
+  font-size: 0.8em;
+  color: var(--color-subtext);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  margin-right: 0.7em;
+}
+
+@media screen and (min-width: 66em) {
+  .sec-num {
+    display: inline-block;
+    width: 4em;
+    margin-left: calc(-4em - 1em);
+    margin-right: 1em;
+    text-align: right;
+  }
+
+  .sec-num.sec-num-inline {
+    display: inline;
+    width: auto;
+    margin-left: 0;
+    margin-right: 0.7em;
+    text-align: left;
+  }
 }
 
 // Links
@@ -198,7 +233,7 @@ a:is(:hover, :visited:hover) {
   color: var(--color-accent);
   background: none;
   text-decoration-color: var(--color-accent);
-  border-radius: 0;
+  // No border-radius reset: card-like links keep their radius on hover.
 }
 
 a:visited {
@@ -226,13 +261,12 @@ ul {
 
   li {
     position: relative;
-    margin-left: $spacing-150;
+    padding-left: 1.25em;
 
     &::before {
       content: "•";
       position: absolute;
-      left: calc(#{$spacing-150} * -1);
-      top: 0.4em;
+      left: 0;
       color: var(--color-accent);
     }
   }
@@ -240,7 +274,7 @@ ul {
 
 ol {
   margin: $spacing-100 0;
-  padding-left: $spacing-150;
+  padding-left: 2em;
 
   li {
     margin-bottom: $spacing-50;

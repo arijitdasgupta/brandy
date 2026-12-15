@@ -41,16 +41,13 @@
     margin-bottom: $spacing-100;
   }
 
-  h2 {
-    font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2rem);
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    margin: $spacing-200 0 $spacing-50;
-  }
-
-  h3 {
-    font-size: $font-size-150;
-    font-weight: 600;
+  :is(h1, h2, h3, h4, h5, h6) {
+    font-family: $font-serif;
+    font-size: $font-size-100;
+    font-weight: 700;
+    letter-spacing: normal;
+    line-height: inherit;
+    text-wrap: pretty;
     margin: $spacing-200 0 $spacing-50;
   }
 
@@ -101,7 +98,7 @@
 
   code {
     font-family: $font-mono;
-    font-size: 0.85em;
+    font-size: 0.875em;
     background: var(--color-highlight);
     padding: 0 $spacing-50;
     border-radius: var(--radius-sm);

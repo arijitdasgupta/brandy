@@ -18,6 +18,7 @@ scss/
   _base.scss       # reset, typography, links, header/main/footer layout
   _nav.scss        # .header-nav, .brand, .theme-toggle, post-nav sidebar/mobile
   _post.scss       # .post article styles
+  _toc.scss        # .toc table-of-contents (mobile block + desktop sidebar)
   _post-list.scss  # .post-list / .post-entry index styles
   _tags.scss       # .tag / .post-tags
   _lightbox.scss   # .lightbox-overlay
