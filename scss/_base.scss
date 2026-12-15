@@ -253,32 +253,33 @@ p {
   text-wrap: pretty;
 }
 
-// Lists
-ul {
-  padding: 0;
-  margin: $spacing-100 0;
-  list-style: none;
-
-  li {
-    position: relative;
-    padding-left: 1.25em;
-
-    &::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--color-accent);
-    }
-  }
-}
-
+// Lists. Both list types share one hanging indent (2em) and use native
+// markers colored via ::marker, so bullets and numbers align identically
+// and stay baseline-aligned with the first text line at any font size.
+ul,
 ol {
   margin: $spacing-100 0;
   padding-left: 2em;
+}
 
-  li {
-    margin-bottom: $spacing-50;
+ul {
+  list-style: disc;
+
+  ul {
+    list-style: circle;
   }
+
+  ul ul {
+    list-style: square;
+  }
+}
+
+ol li {
+  margin-bottom: $spacing-50;
+}
+
+li::marker {
+  color: var(--color-accent);
 }
 
 // Selection
