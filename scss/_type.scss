@@ -4,6 +4,10 @@
 $font-serif: "Newsreader", Georgia, serif !default;
 $font-heading: "Fraunces", "Newsreader", Georgia, serif !default;
 $font-mono: "JetBrains Mono", ui-monospace, monospace !default;
+// Headings inside .post-content / .post-entry-content use the text serif by
+// default (bold, sized by the base heading ramp) so long-form body headings
+// read as text, not display; the post title h1 keeps $font-heading.
+$font-content-heading: $font-serif !default;
 
 // Font sizes
 $font-size-base: 18px !default;

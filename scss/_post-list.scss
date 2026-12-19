@@ -47,7 +47,7 @@
 }
 
 .post-entry-content {
-  font-size: $font-size-100;
+  // Font size inherits from body, like .post-content.
   line-height: 1.7;
 
   p {

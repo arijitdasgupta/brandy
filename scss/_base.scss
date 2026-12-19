@@ -133,10 +133,14 @@ main {
   }
 }
 
-// Wide enough to hold the sticky post-nav sidebar alongside the column
+// Wide enough to hold the sticky post-nav sidebar alongside the column.
+// Only on pages that actually contain an index layout: post pages keep the
+// plain reading column (their .toc-sidebar is position: fixed and floats
+// alongside without needing main to widen), so header and content stay
+// aligned on every page.
 @media (min-width: 1280px) {
-  main,
-  header.header .header-inner {
+  body:has(.index-layout) main,
+  body:has(.index-layout) header.header .header-inner {
     width: min(100%, calc(#{$column-width} + 16rem));
   }
 }
@@ -199,7 +203,9 @@ h4, h5, h6 {
 .sec-num {
   font-family: $font-mono;
   font-weight: 400;
-  font-size: 0.8em;
+  // Fixed 16px like the RFD site's section numbers (text-sans-lg),
+  // independent of the heading size.
+  font-size: 1rem;
   color: var(--color-subtext);
   letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;

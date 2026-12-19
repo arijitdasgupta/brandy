@@ -13,6 +13,8 @@
     margin-bottom: $spacing-50;
   }
 
+  // Compact date line, meant to sit above the h1 (see examples/sample.html).
+  // No divider: the title's own margin provides the separation.
   & > time {
     font-family: $font-mono;
     font-size: $font-size-50;
@@ -20,9 +22,7 @@
     text-transform: uppercase;
     letter-spacing: 0.08em;
     display: block;
-    margin-bottom: $spacing-150;
-    padding-bottom: $spacing-100;
-    border-bottom: 1px solid var(--color-line);
+    margin-bottom: 0;
   }
 
   .feature-image {
@@ -36,16 +36,19 @@
 }
 
 .post-content {
-  font-size: $font-size-100;
+  // Font size inherits from body (18px, 20px at >=50em) so post text scales
+  // with the rest of the page.
   line-height: 1.7;
 
   p {
     margin-bottom: $spacing-100;
   }
 
-  // Bold, but sized by the base heading ramp (RFD ratios); the
-  // .sec-num carries the level.
+  // Bold, in the text serif ($font-content-heading), sized by the base
+  // heading ramp (RFD ratios); the .sec-num carries the level. The post
+  // title h1 lives outside .post-content and keeps the display treatment.
   :is(h1, h2, h3, h4, h5, h6) {
+    font-family: $font-content-heading;
     font-weight: 700;
     margin: $spacing-200 0 $spacing-50;
   }
@@ -132,11 +135,5 @@
       font-style: italic;
       margin-top: $spacing-50;
     }
-  }
-}
-
-@media (max-width: 480px) {
-  .post-content {
-    font-size: $font-size-base;
   }
 }
