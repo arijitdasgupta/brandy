@@ -4,7 +4,9 @@
   margin: $spacing-200 0;
 
   h1 {
-    font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.1rem);
+    // Same fluid ramp as before, scaled by 1.875/2.25 (5/6) to match the
+    // stepped-down base h1 size.
+    font-size: clamp(1.85rem, 1.35rem + 2vw, 2.6rem);
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.05;
